@@ -76,11 +76,9 @@ ENTRY = "3:11 a.m. inside your CPAP mask, I bit your nose — security waved me 
 
 def main():
     path = os.path.join(os.environ.get("MAKEFUN_OUTPUT_DIR", "."), "entry.txt")
-    parent = os.path.dirname(path)
-    if parent:
-        os.makedirs(parent, exist_ok=True)
     with open(path, "w", encoding="utf-8") as handle:
-        handle.write(ENTRY + "\n")
+        handle.write(ENTRY)
+        handle.write("\n")
 
 
 if __name__ == "__main__":
